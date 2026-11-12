@@ -1,4 +1,4 @@
-import{cart,addToCart,updateCartQuantity} from '../data/carts.js';
+import{cart,addToCart,calculateCartQuantity} from '../data/carts.js';
 import{products} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
@@ -70,7 +70,7 @@ document.querySelectorAll(".js-add-to-cart").forEach((button)=>{
     addToCart(productId,quantity);
     
     //calculate number quantity
-    document.querySelector(".cart-quantity").innerHTML=updateCartQuantity();
+    document.querySelector(".cart-quantity").innerHTML=calculateCartQuantity();
     
     
   });

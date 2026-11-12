@@ -209,3 +209,19 @@
   margin-top: 11px;
   margin-bottom: 15px;
 }
+
+.input-hiden {
+  display: none;
+}
+
+.edited .input-hiden {
+  display: initial;
+}
+
+.edited .input-show {
+  display: none;
+}
+
+.update-input {
+  width: 50px;
+}

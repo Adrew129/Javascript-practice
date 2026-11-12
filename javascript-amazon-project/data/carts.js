@@ -47,13 +47,21 @@ export function removeFromCart(productID){
     saveToStorage();
 }
 
-export function updateCartQuantity(){
-                let cartQuantity=0;
-                      
+export function calculateCartQuantity(){
+                let cartQuantity=0; 
                   cart.forEach((item)=>{
                     cartQuantity += item.quantity;
-
                   });
-                  return cartQuantity;
+                  return cartQuantity;   
                     }
 
+
+export function updateCart(updateQuantity,itemId){
+                  cart.forEach((item)=>{
+                    if(item.productId===itemId){
+                      item.quantity=updateQuantity;
+                    }
+                  });
+                  saveToStorage();
+                
+                }
