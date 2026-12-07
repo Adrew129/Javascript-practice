@@ -1,6 +1,8 @@
 import {cart,removeFromCart,calculateCartQuantity,updateCart} from '../data/carts.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
+import {deliveryOptions} from '../data/deliveryOptions.js';
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
 let cartSummaryHTML='';
 
@@ -105,6 +107,31 @@ cart.forEach((cartItem)=>{
 `;
 });
 
+function deliveryOptionsHTML(){
+          deliveryOptions.forEach((deliveryOption)=>{
+            const today=dayjs();
+            const deliveryDate=today.add(deliveryOption.deliveryDays,'days');
+            const dateString=deliveryDate.format('dddd', 'MMMM','D');
+            
+            `
+            <div class="delivery-option">
+                  <input type="radio"
+                    class="delivery-option-input"
+                    name="delivery-option-${matchingProduct.id}">
+                  <div>
+                    <div class="delivery-option-date">
+                      Monday, June 13
+                    </div>
+                    <div class="delivery-option-price">
+                      $9.99 - Shipping
+                    </div>
+                
+            `
+
+          });
+
+}
+
 document.querySelector('.js-order-summary').innerHTML=cartSummaryHTML;
 
 document.querySelectorAll('.js-delete-link').forEach((link)=>{
@@ -129,17 +156,33 @@ document.querySelectorAll('.js-update-cart').forEach((updateItem)=>{
   const updateId=updateItem.dataset.itemId;
   const containerUpdate=updateItem.closest('.cart-item-container');
   containerUpdate.classList.add("edited");
-  const updateQuantity =Number(containerUpdate.querySelector(".js-update-js").value);
-  containerUpdate.querySelector('.save-input').addEventListener("click",()=>{
-    updateCart(updateQuantity,updateId);
-    containerUpdate.classList.remove("edited");
-
-  })
-  console.log(updateQuantity);
-  
-  
   });
 
+   document.querySelectorAll('.save-input').forEach((saveItem)=>{
+    saveItem.addEventListener("click",()=>{
+      const updateId = saveItem.dataset.itemId;
+      const containerItem=saveItem.closest(".cart-item-container");
+      const updateQuantity=Number(containerItem.querySelector(".js-update-js").value);
+      updateCart(updateQuantity,updateId);
+      containerItem.classList.remove("edited");
+
+      updateCheckoutHeader();
+      console.log(updateQuantity);
+
+
+    
+  });
+  
+  
+  
+   });
+   
+
 });
+
+const today=dayjs();
+const deliveryDate= today.add(7,'days');
+
+console.log(deliveryDate.format('dddd, MMMM D '));
 
 
