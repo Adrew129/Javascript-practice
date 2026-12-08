@@ -5,7 +5,8 @@ import {deliveryOptions} from '../data/deliveryOptions.js';
 //THIS BELLOW called default export
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
-let cartSummaryHTML='';
+function renderOrderSummary(){
+    let cartSummaryHTML='';
 cart.forEach((cartItem)=>{
 
     const productId=cartItem.productId;
@@ -109,7 +110,7 @@ function deliveryOptionsHTML(matchingProduct,cartItem){
                       $9.99 - Shipping
                     </div>
             </div>
-            </diV>
+            </div>
                 
             `
 
@@ -168,10 +169,13 @@ document.querySelectorAll('.js-update-cart').forEach((updateItem)=>{
 
 document.querySelectorAll(".js-delivery-option").forEach((element)=>{
     element.addEventListener("click",()=>{
-      const{productId,deliveryOptionId}=element.dataset
+      const{productId,deliveryOptionId}=element.dataset;
       updateDateOption(productId,deliveryOptionId)
+      renderOrderSummary();
 
-    })
-})
+    });
+});
 
+}
+renderOrderSummary();
 
