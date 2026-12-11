@@ -1,0 +1,31 @@
+======>  Cart array <========               =======> Product Array <============
+     =>contain 					=>contain
+       -productid				 -id
+       -quantity				 -delivery days(deliveryDays)
+       -deliveryOptionId
+
+
+======> function rederPaymentSummary <=============
+==>what is do
+find the product in the Cart by using productid but return cart object
+	==>so to get thing
+           -deliveryOptionId
+	   -quantity
+  =>find the priceCents on getProduct using product Id but this return      
+    product object 
+	    
+
+
+
+
+
+=======> function getProduct <=========
+==>what is do
+find the product in the using productid 
+find with specific product as object{
+					id
+					price and others
+					}
+
+
+=======>function getdelivery
