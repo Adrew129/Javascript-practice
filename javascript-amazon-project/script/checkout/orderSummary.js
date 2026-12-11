@@ -4,6 +4,7 @@ import {formatCurrency} from '../utils/money.js';
 import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
 //THIS BELLOW called default export
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+import {renderPaymentSummary} from '../checkout/paymentSummary.js'
 
 export function renderOrderSummary(){
       let cartSummaryHTML='';
@@ -115,12 +116,14 @@ document.querySelectorAll('.js-delete-link').forEach((link)=>{
     const container =document.querySelector(`.js-cart-item-container-${productID}`);
     container.remove();
     updateCheckoutHeader();
+    renderPaymentSummary();
     });
 });
 
 function updateCheckoutHeader() {
   const quantity = calculateCartQuantity();
   document.querySelector('.js-checkout-show').innerHTML = `${quantity} items`;
+  document.querySelector('.js-checkout-show').textContent= `Items (${quantity}):`;
   }
 
 updateCheckoutHeader();
@@ -159,6 +162,8 @@ document.querySelectorAll(".js-delivery-option").forEach((element)=>{
       const{productId,deliveryOptionId}=element.dataset;
       updateDateOption(productId,deliveryOptionId)
       renderOrderSummary();
+      renderPaymentSummary();
+
 
     });
 });
