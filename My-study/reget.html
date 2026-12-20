@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="output">Complete JavaScript Course</div>
+    Search for:
+    <input class="sText" type="text">
+    <br> Replace with:
+    <input class="rText" type="text">
+    <br>
+    <button class="replace">Replace</button>
+
+    
+    <script>
+        document.querySelector(".replace").addEventListener("click",()=>{
+        let textTobe = document.querySelector('.sText').value;
+        let textNew=document.querySelector(".rText").value;
+        let divText=document.querySelector(".output");
+        let org=divText.textContent
+        org=org.replace(textTobe,textNew);
+        divText.textContent=org;
+        
+
+        })
+        
+
+
+    </script>
+</body>
+</html>

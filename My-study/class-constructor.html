@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        class Person{
+             name(){
+                console.log("Hello how you doing");
+            }
+        }
+        let john=new Person;
+        john.name();
+
+        let text="I love Javascript";
+        console.log(text.match(/Javascript/));
+
+        let text2="I 6 love React and Javascript.";
+        console.log(text2.match(/React|Node|Javascript/gi));
+
+        let text3="t";
+        console.log(text3.match(/[a-zA-Z]/));
+        console.log(text2.match(/./g))
+        console.log(text2.match(/\./g));
+
+        console.log(text2.match(/\d/g));
+
+        console.log(text2.match(/\s/g));
+    
+
+        let word="Your doing great";
+      
+
+        console.log(word.match(/n?g/gi));
+        
+        let textWord="123a123123a"
+        
+
+        console.log(text.match(/[a-zA-Z)0-9][a-zA-Z)0-9][a-zA-Z)0-9][a-zA-Z)0-9]/));
+        console.log(textWord.match(/(123)*a/));
+
+        let email="andrewkyata20@gmail.com";
+        // console.log(email.match(/[a-zA-Z0-9]/+\@/[a-zA-Z0-9]/+\.[a-zA-Z0-9]+/))
+
+    </script>
+</body>
+</html>
