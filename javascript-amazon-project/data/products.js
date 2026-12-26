@@ -1,3 +1,4 @@
+//import './car.js';
 export function getProduct(productId){
   let matchingProduct;
 
@@ -50,6 +51,45 @@ class Clothing extends Product{
   }
 }
 
+class Appliance extends Product{
+  instructionLink;
+  warrantLink;
+  constructor(productDetailes){
+    super(productDetailes);
+    this.instructionLink=productDetailes.instructionLink;
+    this.warrantLink=productDetailes.warrantLink;
+  }
+  extraInfoHtml(){
+    return `<a href="images/appliance-instructions.png" target='_blank'>
+                Instruction
+            </a>
+            <a href="images/appliance-warranty.png" target='_blank'>
+                Warrant
+            </a>
+            `
+  }
+}
+
+
+/*
+const obj1={
+  method(){
+    console.log(this);
+  }
+}
+console.log(obj1.method());
+const obj2={
+  method(){
+    ['1','2','3'].forEach(()=>{
+    console.log(this)
+    });
+
+  }
+  
+  
+
+}
+*/
 
 export const products = [
   {
@@ -714,6 +754,8 @@ export const products = [
   if(productDetailes.type==='clothing'){
     return new Clothing(productDetailes);
   }
+  else if(productDetailes.keywords.includes('appliances')){
+    return new Appliance(productDetailes);
+  }
  return new Product(productDetailes);
 });
-console.log(products)

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax 1 - Text File</title>
+</head>
+<body>
+    <button id="button">Get text File</button>
+
+    <br>
+    <div id="responseRequest">
+
+    </div>
+    <script>
+        document.getElementById('button').addEventListener('click',loadText)
+
+        function loadText(){
+            //create XHR Object
+            let xhr=new XMLHttpRequest();
+            console.log(xhr);
+            //open type, url/file, async
+            xhr.open('GET','sample2.txt', true);
+            xhr.onprogress=function(){
+                console.log('Ready state:',xhr.readyState)
+            }
+            xhr.onerror=function(){
+                console.log('Request error....')
+            }
+
+            xhr.onload=function(){
+                console.log('Ready state:',xhr.readyState)
+               if(this.status===200){
+                document.getElementById('responseRequest').innerHTML=this.responseText;
+               }
+               else{
+                 document.getElementById('responseRequest').innerHTML="Not Found!!"
+               }
+            }
+
+            
+
+            // xhr.onreadystatechange=function(){
+            //     console.log('Ready state:',xhr.readyState)
+            //     if(this.readyState===4 && this.status===200){
+            //         console.log(this.responseText)
+
+            //     }
+            // }
+            xhr.send();
+        }
+        // 0 UNSENT	Request haijaanzishwa
+        // 1 OPENED	open() imeitwa
+        // 2 HEADERS_RECEIVED	Response headers zimepokelewa
+        // 3 LOADING	Response body inapokelewa
+        // 4 DONE	Request imekamilika
+        
+        // //HTTP STATUSES
+        //200:ok
+        //403:forbiden
+        //404:Not found
+    </script>
+    
+</body>
+</html>
